@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/public-sans';
+
+@theme {
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+  --color-foret-50: #eef6f2;
+  --color-foret-100: #d6e9e0;
+  --color-foret-600: #12724f;
+  --color-foret-700: #0f6144;
+  --color-foret-800: #0b4f3a;
+  --color-foret-900: #083b2b;
+  --color-encre: #17211d;
+  --color-gris: #56625d;
+  --color-trait: #dfe5e1;
+  --color-plan: #f5f7f5;
+  --color-serie-1: #2a78d6;
+  --color-serie-2: #008300;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-plan text-encre font-sans antialiased text-[15px]; }
+  h1 { @apply text-2xl font-bold tracking-tight text-balance; }
+  h2 { @apply text-base font-semibold; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-serie-1); outline-offset: 2px; }
+  dialog::backdrop { background: rgb(8 59 43 / 0.45); }
+}
+
+@layer components {
+  .carte { @apply bg-white border border-trait rounded-lg; }
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-10 px-3.5 rounded-md border border-trait bg-white font-medium text-sm whitespace-nowrap hover:bg-foret-50 disabled:opacity-50; }
+  .btn-primaire { @apply bg-foret-800 border-foret-800 text-white hover:bg-foret-700; }
+  .btn-danger { @apply border-red-200 text-red-800 hover:bg-red-50; }
+  .btn-icone { @apply inline-flex items-center justify-center size-10 rounded-md text-gris hover:bg-foret-50 hover:text-encre disabled:opacity-40; }
+  .champ { @apply w-full min-h-10 px-3 py-2 rounded-md border border-[#b9c4be] bg-white text-base sm:text-sm aria-invalid:border-red-700; }
+  .table { @apply w-full text-sm text-left; }
+  .table th { @apply font-medium text-gris px-3 py-2.5 border-b border-trait whitespace-nowrap; }
+  .table td { @apply px-3 py-2.5 border-b border-trait align-top; }
+  .table tbody tr:last-child td { @apply border-b-0; }
+  .table tbody tr:hover { @apply bg-foret-50/50; }
+  .num { @apply text-right! tabular-nums; }
+  .lien { @apply font-medium text-foret-700 hover:underline underline-offset-2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}
