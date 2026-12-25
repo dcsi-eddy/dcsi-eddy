@@ -36,6 +36,7 @@ Mot de passe commun : `Demo-DCSI-2026`
 |---|---|
 | `npm run dev` | Lance l'application en développement |
 | `npm run build` puis `npm start` | Compile puis lance en production |
+| `npm run build:demo` | Construit dans `dist-demo/` une démonstration sans serveur : l'API tourne dans le navigateur, sur une base en mémoire |
 | `npm run verifier` | Contrôle des types et tests |
 | `npm run seed` | **Efface toutes les données** et recharge la démonstration (refusé si `NODE_ENV=production`) |
 

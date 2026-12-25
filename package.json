@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "tsx server/index.ts",
     "build": "tsc --noEmit && vite build",
+    "build:demo": "vite build --config vite.demo.config.ts",
     "start": "NODE_ENV=production tsx server/index.ts",
     "seed": "tsx server/seed.ts --reset",
     "verifier": "npm run typecheck && npm test",
@@ -40,6 +41,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "sql.js": "^1.17.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
